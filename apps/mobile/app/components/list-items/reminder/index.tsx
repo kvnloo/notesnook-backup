@@ -17,11 +17,11 @@ You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.
 */
 import { getFormattedReminderTime } from "@notesnook/common";
-import { Reminder } from "@notesnook/core";
+import { isReminderActive, Reminder } from "@notesnook/core";
 import { strings } from "@notesnook/intl";
 import { useThemeColors } from "@notesnook/theme";
 import React, { useState } from "react";
-import { View } from "react-native";
+import { View, ViewStyle } from "react-native";
 import { notesnook } from "../../../../e2e/test.ids";
 import { Radius, Spacing } from "../../../common/design/spacing";
 import useIsSelected from "../../../hooks/use-selected";
@@ -61,13 +61,27 @@ const ReminderItem = React.memo(
     const selectionMode = useSelectionStore((state) => state.selectionMode);
     const [selected] = useIsSelected(item);
 
-    // Subtitle segments (reminder time · recurring mode · disabled), rendered as
-    // plain text separated by a dot to match the redesign.
-    const subtitleSegments = [
-      getFormattedReminderTime(item, false),
+    const isPast = !item.disabled && !isReminderActive(item);
+    const recurringMode =
       item.mode === "repeat" && item.recurringMode
         ? strings.reminderRecurringMode[item.recurringMode]()
-        : undefined,
+        : undefined;
+    const chipStyle: ViewStyle = {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: Spacing.LEVEL_0,
+      paddingHorizontal: 6,
+      paddingVertical: Spacing.LEVEL_0,
+      borderRadius: Radius.XS,
+      backgroundColor: colors.secondary.background
+    };
+    const priorityIcon = {
+      silent: "bell-simple-slash",
+      vibrate: "vibrate",
+      urgent: "bell"
+    }[item.priority];
+    const subtitleSegments = [
+      getFormattedReminderTime(item, false),
       item.disabled ? strings.disabled() : undefined
     ].filter(Boolean) as string[];
 
@@ -84,8 +98,9 @@ const ReminderItem = React.memo(
         style={{
           borderWidth: 1,
           borderColor: colors.primary.border,
-          borderRadius: Radius.S,
+          borderRadius: Radius.XS,
           marginBottom: Spacing.LEVEL_2,
+          paddingHorizontal: Spacing.LEVEL_2,
           backgroundColor: selected ? colors.primary.shade : undefined
         }}
         wrapperStyle={{
@@ -99,11 +114,11 @@ const ReminderItem = React.memo(
           color={
             checked
               ? [colors.primary.accent, colors.primary.accentForeground]
-              : colors.primary.icon
+              : colors.disabled.icon
           }
           size={16}
           style={{
-            marginRight: Spacing.LEVEL_1
+            marginRight: 10
           }}
         />
 
@@ -115,49 +130,56 @@ const ReminderItem = React.memo(
             opacity: item.disabled ? 0.5 : 1
           }}
         >
-          <View
-            style={{
-              flexDirection: "row",
-              justifyContent: "space-between"
-            }}
-          >
-            <Heading
-              fontSize="MD"
+          <View style={{ gap: 6 }}>
+            <View
               style={{
-                flexShrink: 1
+                flexDirection: "row",
+                justifyContent: "space-between"
               }}
-              color={colors.primary.heading}
             >
-              {item.title}
-            </Heading>
+              <Heading
+                fontSize="SM"
+                lineHeight="100%"
+                style={{
+                  flexShrink: 1,
+                  textDecorationLine: item.disabled ? "line-through" : "none"
+                }}
+                color={colors.primary.heading}
+              >
+                {item.title}
+              </Heading>
 
-            <IconButton
-              testID={notesnook.listitem.menu}
-              color={colors.secondary.icon}
-              name="dots-three"
-              iconFamily="notesnook"
-              size={20}
-              onPress={() => Properties.present(item, isSheet)}
-              style={{
-                justifyContent: "center",
-                height: undefined,
-                width: undefined,
-                borderRadius: 100,
-                alignItems: "center"
-              }}
-            />
+              <IconButton
+                testID={notesnook.listitem.menu}
+                color={colors.secondary.icon}
+                name="dots-three"
+                iconFamily="notesnook"
+                size={16}
+                onPress={() => Properties.present(item, isSheet)}
+                style={{
+                  justifyContent: "center",
+                  height: undefined,
+                  width: undefined,
+                  borderRadius: 100,
+                  alignItems: "center",
+                  transform: [{ rotate: "90deg" }]
+                }}
+              />
+            </View>
+
+            {item.description ? (
+              <Paragraph fontSize="SM" lineHeight="100%">
+                {item.description}
+              </Paragraph>
+            ) : null}
           </View>
-
-          {item.description ? (
-            <Paragraph fontSize="SM">{item.description}</Paragraph>
-          ) : null}
 
           <View
             style={{
               flexDirection: "row",
               alignItems: "center",
               flexWrap: "wrap",
-              gap: Spacing.LEVEL_1
+              gap: 6
             }}
           >
             {subtitleSegments.map((segment, i) => (
@@ -173,15 +195,49 @@ const ReminderItem = React.memo(
                   />
                 ) : null}
                 <Paragraph
-                  fontSize="SM"
+                  fontSize="XS"
                   lineHeight="100%"
-                  color={colors.secondary.paragraph}
+                  color={
+                    isPast ? colors.error.paragraph : colors.secondary.paragraph
+                  }
                 >
                   {segment}
                 </Paragraph>
               </React.Fragment>
             ))}
           </View>
+
+          {recurringMode || priorityIcon ? (
+            <View style={{ flexDirection: "row", gap: 6 }}>
+              {recurringMode ? (
+                <View style={chipStyle}>
+                  <AppIcon
+                    name="arrows-clockwise"
+                    iconFamily="notesnook"
+                    size={12}
+                    color={colors.primary.paragraph}
+                  />
+                  <Paragraph
+                    fontSize="XS"
+                    lineHeight="100%"
+                    color={colors.primary.paragraph}
+                  >
+                    {recurringMode}
+                  </Paragraph>
+                </View>
+              ) : null}
+              {priorityIcon ? (
+                <View style={chipStyle}>
+                  <AppIcon
+                    name={priorityIcon}
+                    iconFamily="notesnook"
+                    size={12}
+                    color={colors.primary.paragraph}
+                  />
+                </View>
+              ) : null}
+            </View>
+          ) : null}
         </View>
       </SelectionWrapper>
     );
