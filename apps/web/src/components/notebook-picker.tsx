@@ -258,7 +258,7 @@ export function NotebookPicker(props: {
               alignItems: "center",
               gap: "spacing3",
               color: "accent",
-              fontWeight: 600,
+              fontWeight: 500,
               fontSize: "sm"
             }}
             onClick={() =>

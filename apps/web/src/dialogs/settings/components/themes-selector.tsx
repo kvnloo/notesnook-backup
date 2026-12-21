@@ -429,7 +429,7 @@ function ThemeItem(props: ThemeItemProps) {
               px: "spacing4",
               py: "spacing5",
               fontSize: "sm",
-              fontWeight: 600,
+              fontWeight: 500,
               lineHeight: 1,
               borderRadius: "radius2",
               border: "none"

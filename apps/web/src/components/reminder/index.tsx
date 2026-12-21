@@ -139,7 +139,7 @@ function Reminder(props: ReminderProps) {
                 sx={{
                   variant: "text.truncate",
                   color: "heading",
-                  fontSize: compact ? "xs" : "sm",
+                  fontSize: "xs",
                   fontWeight: compact ? 400 : 600,
                   textDecoration: completed ? "line-through" : "none"
                 }}

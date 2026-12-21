@@ -205,7 +205,7 @@ function TroubleshootingAction(props: {
             bg: "transparent",
             color: "buttonForeground-secondary",
             fontSize: "sm",
-            fontWeight: 600,
+            fontWeight: 500,
             lineHeight: 1,
             whiteSpace: "nowrap",
             border: "1px solid",

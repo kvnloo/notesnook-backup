@@ -257,7 +257,8 @@ export const CommandPaletteDialog = DialogManager.register(
                       color: "heading-secondary",
                       fontSize: "3xs",
                       fontWeight: 500,
-                      letterSpacing: "0.33px"
+                      letterSpacing: "0.33px",
+                      textTransform: "uppercase"
                     }}
                     dangerouslySetInnerHTML={{
                       __html: truncateString(label, 200)

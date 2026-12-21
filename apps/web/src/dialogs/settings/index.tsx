@@ -438,7 +438,7 @@ function SettingsSubPageView(props: {
         <ChevronLeftSimple size={14} />
         {strings.goBack()}
       </Button>
-      <Text variant="pageHeading" sx={{ fontSize: "sm" }}>
+      <Text variant="pageHeading" sx={{ fontSize: "md" }}>
         {page.title}
       </Text>
       <page.component />

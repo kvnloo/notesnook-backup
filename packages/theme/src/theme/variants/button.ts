@@ -89,7 +89,7 @@ export const newCreateButtonVariant = (
   py: "spacing5",
   px: "spacing5",
   fontSize: "sm",
-  fontWeight: 600,
+  fontWeight: 500,
   borderRadius: "radius2",
   lineHeight: "100%"
 });

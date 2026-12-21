@@ -533,7 +533,7 @@ function SetupAuthenticatorApp(props: SetupAuthenticatorProps) {
                 gap: "spacing3",
                 cursor: "pointer",
                 fontSize: "sm",
-                fontWeight: 600,
+                fontWeight: 500,
                 lineHeight: 1,
                 color: "accent",
                 overflow: "visible"
@@ -607,7 +607,7 @@ function SetupEmail(props: SetupAuthenticatorProps) {
             alignItems: "center",
             cursor: "pointer",
             fontSize: "sm",
-            fontWeight: 600,
+            fontWeight: 500,
             lineHeight: 1,
             color: "accent",
             ":disabled": { cursor: "default", opacity: 0.7 }

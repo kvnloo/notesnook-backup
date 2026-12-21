@@ -82,7 +82,7 @@ export function SidebarPlaceholder({
           variant="body"
           sx={{
             fontSize: "md",
-            fontWeight: "heading",
+            fontWeight: 500,
             color: "heading",
             lineHeight: 1
           }}
@@ -110,7 +110,7 @@ export function SidebarPlaceholder({
           gap: "spacing3",
           color: "accent",
           fontSize: "sm",
-          fontWeight: 600,
+          fontWeight: 500,
           lineHeight: 1,
           width: "fit-content"
         }}
@@ -232,7 +232,7 @@ export function ListPanePlaceholder({
           variant="body"
           sx={{
             fontSize: "md",
-            fontWeight: 600,
+            fontWeight: 500,
             color: "heading",
             lineHeight: 1
           }}

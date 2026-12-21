@@ -369,8 +369,10 @@ function GroupHeader(props: GroupHeaderProps) {
           sx={{
             variant: "text.truncate",
             minWidth: 0,
-            fontSize: "xs",
-            fontWeight: 400,
+            fontSize: "3xs",
+            fontWeight: 500,
+            letterSpacing: "0.33px",
+            textTransform: "uppercase",
             color:
               title === strings.conflicted() || title === "Conflicted"
                 ? "error"
@@ -384,8 +386,9 @@ function GroupHeader(props: GroupHeaderProps) {
             <Ellipse size={4} color="accent" />
             <Text
               sx={{
-                fontSize: "xs",
-                fontWeight: 400,
+                fontSize: "3xs",
+                fontWeight: 500,
+                letterSpacing: "0.33px",
                 color: "accent"
               }}
             >

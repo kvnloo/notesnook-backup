@@ -65,8 +65,10 @@ const error: ThemeUIStyleObject = {
 
 const sectionHeading: ThemeUIStyleObject = {
   variant: "text.default",
-  fontSize: "xs",
-  fontWeight: 600,
+  fontSize: "3xs",
+  fontWeight: 500,
+  letterSpacing: "0.33px",
+  textTransform: "uppercase",
   lineHeight: 1,
   color: "accent"
 };

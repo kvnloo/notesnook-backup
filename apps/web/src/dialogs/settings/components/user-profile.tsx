@@ -169,8 +169,8 @@ export function UserProfile({ minimal }: Props) {
         <Flex sx={{ flexDirection: "column", gap: "spacing1" }}>
           <Text
             sx={{
-              fontSize: "sm",
-              fontWeight: 600,
+              fontSize: "md",
+              fontWeight: 500,
               lineHeight: 1,
               color: "heading"
             }}

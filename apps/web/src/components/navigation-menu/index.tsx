@@ -480,7 +480,7 @@ function NavigationMenu({
               py: isCollapsed ? "spacing4" : "spacing5",
               borderRadius: isCollapsed ? "radius1" : "radius2",
               fontSize: "sm",
-              fontWeight: 600,
+              fontWeight: 500,
               width: isCollapsed ? "25px" : "100%",
               height: isCollapsed ? "25px" : undefined
             }}
