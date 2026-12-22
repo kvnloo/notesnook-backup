@@ -795,10 +795,12 @@ export const useActions = ({
 
   if (item.type === "note") {
     async function openHistory() {
+      close();
       Navigation.navigate("NoteHistory", { note: item as Note });
     }
 
     async function showAttachments() {
+      close();
       Navigation.navigate("Attachments", { note: item as Note });
     }
 
