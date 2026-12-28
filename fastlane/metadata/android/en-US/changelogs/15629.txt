@@ -1,0 +1,5 @@
+- Wrap long lines in code blocks
+- Automatic backups now work on the free plan
+- Minor bug fixes and improvements
+
+Thank you for using Notesnook!
